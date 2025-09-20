@@ -1,6 +1,17 @@
+import { Button } from '@mantine/core';
+import { openFormModal } from './openFormModal';
+
 const ModalFormPage = () => {
-  /* 여기에 구현해 주세요 */
-  return <div>ModalFormPage</div>;
+  const handleButtonClick = () => {
+    openFormModal();
+  };
+
+  return (
+    <div>
+      ModalFormPage
+      <Button onClick={handleButtonClick}>Open Modal</Button>
+    </div>
+  );
 };
 
 export default ModalFormPage;
