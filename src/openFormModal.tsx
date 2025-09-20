@@ -1,8 +1,8 @@
 import { overlay } from 'overlay-kit';
-import { Modal } from './components/Modal';
+import { Modal, type ModalProps } from './components/Modal';
 
-export function openFormModal() {
+export function openFormModal(modalProps: ModalProps) {
   overlay.open(({ isOpen, close }) => (
-    <Modal isOpen={isOpen} onClose={close} />
+    <Modal {...modalProps} isOpen={isOpen} onClose={close} />
   ));
 }
