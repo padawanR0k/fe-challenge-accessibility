@@ -11,7 +11,9 @@ export const Modal = ({ isOpen, onClose }: ModalProps) => {
       <MantineModal.Overlay data-testid="modal-overlay" />
       <MantineModal.Content>
         <MantineModal.Header>
-          <MantineModal.Title>정말로 계속하시겠어요?</MantineModal.Title>
+          <MantineModal.Title autoFocus tabIndex={0} data-testid="modal-title">
+            정말로 계속하시겠어요?
+          </MantineModal.Title>
         </MantineModal.Header>
         <MantineModal.Body>
           <Button onClick={onClose}>아니요</Button>
