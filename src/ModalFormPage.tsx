@@ -9,7 +9,9 @@ const ModalFormPage = () => {
   return (
     <div>
       ModalFormPage
-      <Button onClick={handleButtonClick}>Open Modal</Button>
+      <Button onClick={handleButtonClick} data-testid="open-modal-button">
+        Open Modal
+      </Button>
     </div>
   );
 };

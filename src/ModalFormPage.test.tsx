@@ -28,7 +28,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
     it('ESC 키를 누르면 모달이 닫혀야 한다', async () => {
       render(<TestModalComponent />);
 
-      const triggerButton = screen.getByText('Open Modal');
+      const triggerButton = screen.getByTestId('open-modal-button');
       await user.click(triggerButton);
 
       // 모달이 열렸는지 확인
@@ -48,7 +48,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
     it('오버레이 영역을 클릭하면 모달이 닫혀야 한다', async () => {
       render(<TestModalComponent />);
 
-      const triggerButton = screen.getByText('Open Modal');
+      const triggerButton = screen.getByTestId('open-modal-button');
       await user.click(triggerButton);
 
       await waitFor(() => {
@@ -68,7 +68,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
     it('모달이 열리면 제목 요소로 포커스가 이동해야 한다', async () => {
       render(<TestModalComponent />);
 
-      const triggerButton = screen.getByText('Open Modal');
+      const triggerButton = screen.getByTestId('open-modal-button');
       await user.click(triggerButton);
 
       await waitFor(() => {
@@ -80,7 +80,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
     it('모달이 닫히면 트리거 버튼으로 포커스가 돌아와야 한다', async () => {
       render(<TestModalComponent />);
 
-      const triggerButton = screen.getByText('Open Modal');
+      const triggerButton = screen.getByTestId('open-modal-button');
       await user.click(triggerButton);
 
       await waitFor(() => {
@@ -90,6 +90,9 @@ describe('ModalFormPage - 요구사항 테스트', () => {
       await user.keyboard('{Escape}');
 
       await waitFor(() => {
+        console.log('window.document.activeElement');
+        console.log(window.document.activeElement);
+        console.log('window.document.activeElement');
         expect(triggerButton).toHaveFocus();
       });
     });
@@ -99,7 +102,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
     it('Tab 키로 다음 요소로 이동할 수 있어야 한다', async () => {
       render(<TestModalComponent />);
 
-      const triggerButton = screen.getByText('Open Modal');
+      const triggerButton = screen.getByTestId('open-modal-button');
       await user.click(triggerButton);
 
       await waitFor(() => {
@@ -122,7 +125,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
     it('Shift+Tab 키로 이전 요소로 이동할 수 있어야 한다', async () => {
       render(<TestModalComponent />);
 
-      const triggerButton = screen.getByText('Open Modal');
+      const triggerButton = screen.getByTestId('open-modal-button');
       await user.click(triggerButton);
 
       await waitFor(() => {
@@ -163,7 +166,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
     it('모달이 열려있을 때 배경 스크롤이 비활성화되어야 한다', async () => {
       render(<TestModalComponent />);
 
-      const triggerButton = screen.getByText('Open Modal');
+      const triggerButton = screen.getByTestId('open-modal-button');
       await user.click(triggerButton);
 
       await waitFor(() => {
@@ -176,7 +179,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
     it('모달이 닫힐 때 배경 스크롤이 복원되어야 한다', async () => {
       render(<TestModalComponent />);
 
-      const triggerButton = screen.getByText('Open Modal');
+      const triggerButton = screen.getByTestId('open-modal-button');
       await user.click(triggerButton);
 
       await waitFor(() => {
@@ -197,7 +200,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
     it('모달 내부에서 스크롤할 수 있어야 한다', async () => {
       render(<TestModalComponent />);
 
-      const triggerButton = screen.getByText('Open Modal');
+      const triggerButton = screen.getByTestId('open-modal-button');
       await user.click(triggerButton);
 
       await waitFor(() => {
