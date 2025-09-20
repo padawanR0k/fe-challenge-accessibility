@@ -1,5 +1,6 @@
-import { Button, Input, Stack } from '@mantine/core';
+import { Button } from '@mantine/core';
 import { openFormModal } from './openFormModal';
+import { Form } from './components/Form';
 
 const ModalFormPage = () => {
   const handleButtonClick = () => {
@@ -24,16 +25,3 @@ const ModalFormPage = () => {
 };
 
 export default ModalFormPage;
-
-const Form = () => {
-  return (
-    <Stack>
-      <Input.Wrapper label="Email">
-        <Input type="email" data-testid="email-input" />
-      </Input.Wrapper>
-      <Input.Wrapper label="Name">
-        <Input data-testid="name-input" />
-      </Input.Wrapper>
-    </Stack>
-  );
-};

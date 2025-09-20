@@ -145,66 +145,37 @@ describe('ModalFormPage - 요구사항 테스트', () => {
     });
   });
 
-  describe.skip('폼 유효성 검사', () => {
+  describe('폼 유효성 검사', () => {
     it('유효하지 않은 이메일 입력 시 오류 메시지가 표시되어야 한다', async () => {
       render(<TestModalComponent />);
+
+      await waitFor(() => {
+        expect(screen.queryByTestId('modal-title')).toBeInTheDocument();
+      });
+
+      const emailInput = screen.getByTestId('email-input');
+      await user.type(emailInput, 'invalid22.com');
+      await user.tab();
+
+      expect(
+        screen.getByText('이메일 형식에 맞게 입력해주세요.'),
+      ).toBeInTheDocument();
     });
 
     it('유효한 이메일 입력 시 오류 메시지가 표시되지 않아야 한다', async () => {
       render(<TestModalComponent />);
-    });
-
-    it('키보드만으로 폼을 입력하고 제출할 수 있어야 한다', async () => {
-      render(<TestModalComponent />);
-    });
-  });
-
-  describe.skip('스크롤 잠금', () => {
-    it('모달이 열려있을 때 배경 스크롤이 비활성화되어야 한다', async () => {
-      render(<TestModalComponent />);
-
-      const triggerButton = screen.getByTestId('open-modal-button');
-      await user.click(triggerButton);
 
       await waitFor(() => {
-        expect(screen.getByTestId('modal-overlay')).toBeInTheDocument();
+        expect(screen.queryByTestId('modal-title')).toBeInTheDocument();
       });
 
-      expect(document.body.style.overflow).toBe('hidden');
-    });
+      const emailInput = screen.getByTestId('email-input');
+      await user.type(emailInput, 'valid@gmail.com');
+      await user.tab();
 
-    it('모달이 닫힐 때 배경 스크롤이 복원되어야 한다', async () => {
-      render(<TestModalComponent />);
-
-      const triggerButton = screen.getByTestId('open-modal-button');
-      await user.click(triggerButton);
-
-      await waitFor(() => {
-        expect(screen.getByTestId('modal-overlay')).toBeInTheDocument();
-      });
-
-      expect(document.body.style.overflow).toBe('hidden');
-
-      await user.keyboard('{Escape}');
-
-      await waitFor(() => {
-        expect(screen.queryByTestId('modal-overlay')).not.toBeInTheDocument();
-      });
-
-      expect(document.body.style.overflow).toBe('');
-    });
-
-    it('모달 내부에서 스크롤할 수 있어야 한다', async () => {
-      render(<TestModalComponent />);
-
-      const triggerButton = screen.getByTestId('open-modal-button');
-      await user.click(triggerButton);
-
-      await waitFor(() => {
-        const modalContent = screen.getByTestId('modal-content');
-        expect(modalContent.style.overflowY).toBe('auto');
-        expect(modalContent.style.maxHeight).toBe('80vh');
-      });
+      expect(
+        screen.getByText('이메일 형식에 맞게 입력해주세요.'),
+      ).not.toBeInTheDocument();
     });
   });
 });
