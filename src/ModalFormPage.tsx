@@ -4,10 +4,10 @@ import { openFormModal } from './openFormModal';
 const ModalFormPage = () => {
   const handleButtonClick = () => {
     openFormModal({
-      title: '정말로 계속하시겠어요?',
+      title: '폼 작성',
       body: <Form />,
-      okText: '네',
-      cancelText: '아니요',
+      okText: '제출',
+      cancelText: '취소',
       isOpen: true,
       onClose: () => {},
     });

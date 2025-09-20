@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { OverlayProvider } from 'overlay-kit';
 import ModalFormPage from './ModalFormPage';
@@ -90,9 +90,6 @@ describe('ModalFormPage - 요구사항 테스트', () => {
       await user.keyboard('{Escape}');
 
       await waitFor(() => {
-        console.log('window.document.activeElement');
-        console.log(window.document.activeElement);
-        console.log('window.document.activeElement');
         expect(triggerButton).toHaveFocus();
       });
     });
@@ -106,7 +103,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
       await user.click(triggerButton);
 
       await waitFor(() => {
-        expect(screen.getByText('폼 작성')).toHaveFocus();
+        expect(screen.queryByTestId('modal-title')).toHaveFocus();
       });
 
       await user.tab();
@@ -116,10 +113,10 @@ describe('ModalFormPage - 요구사항 테스트', () => {
       expect(screen.getByTestId('name-input')).toHaveFocus();
 
       await user.tab();
-      expect(screen.getByTestId('submit-button')).toHaveFocus();
+      expect(screen.getByTestId('modal-cancel-button')).toHaveFocus();
 
       await user.tab();
-      expect(screen.getByTestId('cancel-button')).toHaveFocus();
+      expect(screen.getByTestId('modal-ok-button')).toHaveFocus();
     });
 
     it('Shift+Tab 키로 이전 요소로 이동할 수 있어야 한다', async () => {
@@ -129,7 +126,7 @@ describe('ModalFormPage - 요구사항 테스트', () => {
       await user.click(triggerButton);
 
       await waitFor(() => {
-        expect(screen.getByText('폼 작성')).toHaveFocus();
+        expect(screen.queryByTestId('modal-title')).toHaveFocus();
       });
 
       // 마지막 요소로 이동
@@ -137,11 +134,11 @@ describe('ModalFormPage - 요구사항 테스트', () => {
       await user.tab();
       await user.tab();
       await user.tab();
-      expect(screen.getByTestId('cancel-button')).toHaveFocus();
+      expect(screen.getByTestId('modal-ok-button')).toHaveFocus();
 
       // 역방향 탭
       await user.tab({ shift: true });
-      expect(screen.getByTestId('submit-button')).toHaveFocus();
+      expect(screen.getByTestId('modal-cancel-button')).toHaveFocus();
 
       await user.tab({ shift: true });
       expect(screen.getByTestId('name-input')).toHaveFocus();

@@ -32,8 +32,12 @@ export const Modal = ({
           <MantineModal.Stack>
             {body}
             <Flex>
-              <Button onClick={onClose}>{cancelText}</Button>
-              <Button onClick={onClose}>{okText}</Button>
+              <Button data-testid="modal-cancel-button" onClick={onClose}>
+                {cancelText}
+              </Button>
+              <Button data-testid="modal-ok-button" onClick={onClose}>
+                {okText}
+              </Button>
             </Flex>
           </MantineModal.Stack>
         </MantineModal.Body>
